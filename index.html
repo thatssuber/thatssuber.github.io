@@ -472,6 +472,7 @@
       <li><a href="#apps">Apps</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="noted.html">Noted</a></li>
+      <li><a href="/perfect-glam/support/">Perfect Glam</a></li>
       <li><a href="privacy.html">Privacy</a></li>
     </ul>
   </nav>
@@ -531,6 +532,46 @@
       </div>
     </div>
 
+
+    <!-- Perfect Glam -->
+    <div class="app-card" id="glam-card" style="border-top: 1px solid rgba(0,0,0,0.08);">
+      <div>
+        <div class="app-card-icon">💄</div>
+        <p class="app-card-tag">Beauty Camera · iOS</p>
+        <h2 class="app-card-title">Perfect Glam</h2>
+        <p class="app-card-desc">A beauty camera and photo editor. Try on makeup looks live, smooth skin, swap lip and hair colors, and save your favorite looks to use again. Everything happens on your iPhone.</p>
+        <a href="/perfect-glam/support/" class="app-card-link">Support →</a>
+        <a href="/perfect-glam/privacy/" class="app-card-link" style="margin-left: 20px;">Privacy →</a>
+      </div>
+      <div class="app-card-visual">
+        <div class="app-mockup">
+          <div class="mockup-bar">
+            <span class="mockup-title">Perfect Glam</span>
+            <span class="mockup-icon">✨</span>
+          </div>
+          <div class="mockup-tags">
+            <span class="mockup-tag" style="background:#fde4f4;color:#a3127a">Soft Glam</span>
+            <span class="mockup-tag" style="background:#f0e6fb;color:#5b2296">Bold Lip</span>
+            <span class="mockup-tag" style="background:#fbeee4;color:#7a4316">Glow</span>
+          </div>
+          <div class="mockup-note">
+            <div class="mockup-note-title">Live beauty camera</div>
+            <div class="mockup-note-body">Swipe through looks, tap to snap.</div>
+          </div>
+          <div class="mockup-divider"></div>
+          <div class="mockup-note">
+            <div class="mockup-note-title">Makeup, lips &amp; hair</div>
+            <div class="mockup-note-body">Rose lipstick · Peach blush · Auburn hair</div>
+          </div>
+          <div class="mockup-divider"></div>
+          <div class="mockup-note">
+            <div class="mockup-note-title">My Glams</div>
+            <div class="mockup-note-body">Save a look once, use it on any photo.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- Coming Soon -->
     <div style="padding: 64px 0; border-top: 1px solid rgba(0,0,0,0.08);">
       <p class="app-card-tag" style="margin-bottom: 32px;">Coming Soon</p>
@@ -577,6 +618,7 @@
     <a href="index.html" class="footer-logo">That's Suber</a>
     <ul class="footer-links">
       <li><a href="noted.html">Noted</a></li>
+      <li><a href="/perfect-glam/support/">Perfect Glam</a></li>
       <li><a href="privacy.html">Privacy Policy</a></li>
       <li><a href="mailto:hello@thatssuber.com">Contact</a></li>
     </ul>
@@ -588,7 +630,7 @@
       entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
     }, { threshold: 0.15 });
 
-    ['noted-card', 'cc1', 'cc2', 'cc3'].forEach(id => {
+    ['noted-card', 'glam-card', 'cc1', 'cc2', 'cc3'].forEach(id => {
       const el = document.getElementById(id);
       if (el) observer.observe(el);
     });
