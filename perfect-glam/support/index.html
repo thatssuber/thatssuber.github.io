@@ -116,15 +116,25 @@
       footer { flex-direction: column; gap: 20px; text-align: center; padding: 32px 24px; }
     }
   </style>
+  <link rel="stylesheet" href="/css/site-nav.css">
+  <script src="/scripts/site-nav.js" defer></script>
 </head>
 <body>
 
   <nav>
     <a href="/" class="nav-logo">That's Suber</a>
-    <ul class="nav-links">
-      <li><a href="/">Home</a></li>
-      <li><a href="/perfect-glam/">Perfect Glam</a></li>
-      <li><a href="mailto:hello@thatssuber.com">Contact</a></li>
+    <ul class="site-links">
+      <li><details><summary>Apps</summary><div class="dd-menu">
+        <a href="/perfect-glam/">Perfect Glam<small>Beauty camera for iPhone</small></a>
+        <a class="dd-sub" href="/perfect-glam/support/">Support</a>
+        <a class="dd-sub" href="/perfect-glam/privacy/">Privacy</a>
+      </div></details></li>
+      <li><details><summary>Projects</summary><div class="dd-menu">
+        <a href="/pocket-beemo/">Pocket Beemo<small>Handheld build · in development</small></a>
+        <a class="dd-all" href="/projects/">All projects</a>
+      </div></details></li>
+      <li class="hide-sm"><a href="/#about">About</a></li>
+      <li class="hide-sm"><a href="mailto:hello@thatssuber.com">Contact</a></li>
     </ul>
   </nav>
 

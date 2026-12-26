@@ -472,16 +472,25 @@
       .footer-links { flex-wrap: wrap; justify-content: center; }
     }
   </style>
+  <link rel="stylesheet" href="/css/site-nav.css">
+  <script src="/scripts/site-nav.js" defer></script>
 </head>
 <body>
 
   <nav>
-    <a href="index.html" class="nav-logo">That's Suber</a>
-    <ul class="nav-links">
-      <li><a href="#apps">Apps</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="/perfect-glam/">Perfect Glam</a></li>
-      <li><a href="/perfect-glam/privacy/">Privacy</a></li>
+    <a href="/" class="nav-logo">That's Suber</a>
+    <ul class="site-links">
+      <li><details><summary>Apps</summary><div class="dd-menu">
+        <a href="/perfect-glam/">Perfect Glam<small>Beauty camera for iPhone</small></a>
+        <a class="dd-sub" href="/perfect-glam/support/">Support</a>
+        <a class="dd-sub" href="/perfect-glam/privacy/">Privacy</a>
+      </div></details></li>
+      <li><details><summary>Projects</summary><div class="dd-menu">
+        <a href="/pocket-beemo/">Pocket Beemo<small>Handheld build · in development</small></a>
+        <a class="dd-all" href="/projects/">All projects</a>
+      </div></details></li>
+      <li class="hide-sm"><a href="/#about">About</a></li>
+      <li class="hide-sm"><a href="mailto:hello@thatssuber.com">Contact</a></li>
     </ul>
   </nav>
 
@@ -532,6 +541,22 @@
 
   <div class="divider"></div>
 
+  <!-- PROJECTS -->
+  <section class="apps" id="projects">
+    <p class="section-label">Projects</p>
+    <div class="coming-soon-grid">
+      <a class="coming-card" id="pc1" href="/pocket-beemo/" style="text-decoration:none;color:inherit;display:block">
+        <div class="coming-card-icon">🎮</div>
+        <h3 class="coming-card-title">Pocket Beemo</h3>
+        <p class="coming-card-desc">A pocket-sized handheld built on a Raspberry Pi Zero, with a tiny screen, a joystick and three buttons. Explore an interactive map and fill in a collection as you watch.</p>
+        <span class="coming-badge">In development</span>
+      </a>
+    </div>
+    <p style="margin-top:32px"><a href="/projects/" class="app-card-link">All projects →</a></p>
+  </section>
+
+  <div class="divider"></div>
+
   <!-- ABOUT -->
   <section class="about" id="about">
     <div>
@@ -550,6 +575,7 @@
     <a href="index.html" class="footer-logo">That's Suber</a>
     <ul class="footer-links">
       <li><a href="/perfect-glam/">Perfect Glam</a></li>
+      <li><a href="/pocket-beemo/">Pocket Beemo</a></li>
       <li><a href="/perfect-glam/privacy/">Privacy Policy</a></li>
       <li><a href="mailto:hello@thatssuber.com">Contact</a></li>
     </ul>
@@ -561,7 +587,7 @@
       entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
     }, { threshold: 0.15 });
 
-    ['glam-card', 'cc1'].forEach(id => {
+    ['glam-card', 'cc1', 'pc1'].forEach(id => {
       const el = document.getElementById(id);
       if (el) observer.observe(el);
     });

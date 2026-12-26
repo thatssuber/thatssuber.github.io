@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pocket Beemo — That's Suber</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --black: #0f0f0f; --white: #fafaf8; --gray: #6b6b6b; --light: #f0efeb; --serif: 'DM Serif Display', Georgia, serif; --sans: 'DM Sans', sans-serif; }
+    body { font-family: var(--sans); background: var(--white); color: var(--black); overflow-x: hidden; }
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 20px 48px; background: rgba(250,250,248,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(0,0,0,0.06); }
+    .nav-logo { font-family: var(--serif); font-size: 20px; color: var(--black); text-decoration: none; letter-spacing: -0.3px; }
+    .page { max-width: 1000px; margin: 0 auto; padding: 150px 48px 100px; }
+    .eyebrow { font-size: 12px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; color: var(--gray); margin-bottom: 20px; }
+    h1 { font-family: var(--serif); font-size: clamp(44px, 7vw, 80px); line-height: 1.05; letter-spacing: -2px; margin-bottom: 24px; text-wrap: balance; }
+    h1 em { font-style: italic; color: var(--gray); }
+    h2 { font-family: var(--serif); font-size: 32px; letter-spacing: -0.5px; margin-bottom: 18px; }
+    .lead { font-size: 17px; font-weight: 300; color: var(--gray); line-height: 1.75; max-width: 600px; }
+    .badge { display: inline-block; font-size: 10px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; color: var(--gray); border: 1px solid rgba(0,0,0,0.15); padding: 4px 12px; border-radius: 20px; }
+    section { padding: 64px 0; border-top: 1px solid rgba(0,0,0,0.08); }
+    p.text { font-size: 15px; font-weight: 300; color: var(--gray); line-height: 1.8; max-width: 640px; margin-bottom: 14px; }
+    footer { border-top: 1px solid rgba(0,0,0,0.08); padding: 40px 48px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .footer-logo { font-family: var(--serif); font-size: 18px; color: var(--black); text-decoration: none; }
+    .footer-copy { font-size: 12px; color: var(--gray); }
+    @media (max-width: 768px) { nav { padding: 16px 24px; } .page { padding: 120px 24px 80px; } footer { flex-direction: column; text-align: center; padding: 32px 24px; } }
+    .feature-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 28px; }
+    .feature { background: var(--light); border-radius: 18px; padding: 24px; }
+    .feature h3 { font-family: var(--serif); font-weight: 400; font-size: 21px; margin-bottom: 6px; }
+    .feature p { font-size: 14px; color: var(--gray); line-height: 1.6; font-weight: 300; }
+    .parts { list-style: none; margin-top: 24px; display: flex; flex-direction: column; gap: 12px; }
+    .part { display: flex; align-items: center; justify-content: space-between; gap: 16px; background: var(--light); border-radius: 16px; padding: 18px 22px; flex-wrap: wrap; }
+    .part-name { font-size: 16px; font-weight: 500; }
+    .part-note { font-size: 13px; color: var(--gray); font-weight: 300; margin-top: 3px; }
+    .part-link { font-size: 13px; font-weight: 500; color: var(--white); background: var(--black); text-decoration: none; padding: 9px 18px; border-radius: 100px; white-space: nowrap; }
+    .part-link:hover { opacity: 0.75; }
+    .or { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gray); text-align: center; }
+    .group-label { font-size: 12px; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gray); margin: 28px 0 0; }
+    .fine { font-size: 12px; color: var(--gray); line-height: 1.7; margin-top: 22px; max-width: 640px; }
+    @media (max-width: 768px) { .feature-grid { grid-template-columns: 1fr; } }
+  </style>
+  <link rel="stylesheet" href="/css/site-nav.css">
+  <script src="/scripts/site-nav.js" defer></script>
+</head>
+<body>
+
+  <nav>
+    <a href="/" class="nav-logo">That's Suber</a>
+    <ul class="site-links">
+      <li><details><summary>Apps</summary><div class="dd-menu">
+        <a href="/perfect-glam/">Perfect Glam<small>Beauty camera for iPhone</small></a>
+        <a class="dd-sub" href="/perfect-glam/support/">Support</a>
+        <a class="dd-sub" href="/perfect-glam/privacy/">Privacy</a>
+      </div></details></li>
+      <li><details><summary>Projects</summary><div class="dd-menu">
+        <a href="/pocket-beemo/">Pocket Beemo<small>Handheld build · in development</small></a>
+        <a class="dd-all" href="/projects/">All projects</a>
+      </div></details></li>
+      <li class="hide-sm"><a href="/#about">About</a></li>
+      <li class="hide-sm"><a href="mailto:hello@thatssuber.com">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main class="page">
+    <p class="eyebrow">Project · Handheld</p>
+    <h1>Pocket <em>Beemo</em></h1>
+    <p class="lead">A pocket-sized handheld I'm building around a Raspberry Pi Zero, a 1.44" screen, a joystick and three buttons, in a 3D-printed case. It's a fan build inspired by Adventure Time. You explore a map of Ooo, then open the places, characters and items you've found along the way.</p>
+    <p style="margin-top:24px"><span class="badge">In development</span></p>
+
+    <section style="margin-top:56px">
+      <h2>What it does</h2>
+      <div class="feature-grid">
+        <div class="feature"><h3>Interactive map</h3><p>Move around the map with the joystick, pick a region and select a place to see it up close.</p></div>
+        <div class="feature"><h3>Collect as you watch</h3><p>A Player profile starts empty. Watch an episode, answer a quick question and unlock the places, characters and items from it.</p></div>
+        <div class="feature"><h3>Inventory &amp; notes</h3><p>A bag, a treasure chest, a jewel satchel and a notebook for your own notes, typed on a Bluetooth keyboard.</p></div>
+        <div class="feature"><h3>Music &amp; more</h3><p>Plays music over Bluetooth, shows your photos and has a few small games.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Parts list</h2>
+      <p class="text">Three main parts, plus a 3D-printed case. Pick one of the two batteries.</p>
+      <ul class="parts">
+        <li class="part"><div><div class="part-name">Raspberry Pi Zero W (with headers)</div><div class="part-note">The computer that runs everything.</div></div>
+          <!-- TODO: replace with your Amazon Associates link --><a class="part-link" href="https://www.amazon.com/s?k=Raspberry+Pi+Zero+WH" target="_blank" rel="noopener sponsored">View on Amazon</a></li>
+        <li class="part"><div><div class="part-name">Waveshare 1.44" LCD HAT</div><div class="part-note">128 × 128 screen with a joystick and three buttons.</div></div>
+          <!-- TODO: replace with your Amazon Associates link --><a class="part-link" href="https://www.amazon.com/s?k=Waveshare+1.44+inch+LCD+HAT+Raspberry+Pi" target="_blank" rel="noopener sponsored">View on Amazon</a></li>
+      </ul>
+      <p class="group-label">Battery: choose one</p>
+      <ul class="parts">
+        <li class="part"><div><div class="part-name">PiSugar 2</div><div class="part-note">Slim battery that clips under the Pi Zero.</div></div>
+          <!-- TODO: replace with your Amazon Associates link --><a class="part-link" href="https://www.amazon.com/s?k=PiSugar+2+Raspberry+Pi+Zero" target="_blank" rel="noopener sponsored">View on Amazon</a></li>
+        <li class="or">or</li>
+        <li class="part"><div><div class="part-name">UPS HAT for Pi Zero</div><div class="part-note">Battery board with a bigger power switch.</div></div>
+          <!-- TODO: replace with your Amazon Associates link --><a class="part-link" href="https://www.amazon.com/s?k=Waveshare+UPS+HAT+Raspberry+Pi+Zero" target="_blank" rel="noopener sponsored">View on Amazon</a></li>
+      </ul>
+      <p class="group-label">Case</p>
+      <ul class="parts">
+        <li class="part"><div><div class="part-name">3D-printed case</div><div class="part-note">Print files coming with the build video.</div></div><span class="badge">Coming soon</span></li>
+      </ul>
+      <p class="fine">As an Amazon Associate I earn from qualifying purchases. Some links on this page are affiliate links, which means I may earn a small commission at no extra cost to you.</p>
+    </section>
+
+    <section>
+      <h2>Build video</h2>
+      <p class="text">A step-by-step build video is on the way on the That's Suber YouTube channel. A small batch of kits may follow.</p>
+      <p class="fine">Pocket Beemo is a personal fan project. It is not affiliated with, endorsed by or sponsored by Cartoon Network. Adventure Time and its characters belong to their owners.</p>
+    </section>
+  </main>
+
+  <footer>
+    <a href="/" class="footer-logo">That's Suber</a>
+    <p class="footer-copy">© 2026 That's Suber · <a href="mailto:hello@thatssuber.com" style="color:inherit">hello@thatssuber.com</a></p>
+  </footer>
+</body>
+</html>
