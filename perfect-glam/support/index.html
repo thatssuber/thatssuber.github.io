@@ -6,7 +6,7 @@
   <title>Perfect Glam Support — That's Suber</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
@@ -29,7 +29,7 @@
       padding: 20px 48px;
       background: rgba(250,250,248,0.92);
       backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(0,0,0,0.06);
+      border-bottom: 1px solid rgba(140,200,230,0.06);
     }
     .nav-logo { font-family: var(--serif); font-size: 20px; color: var(--black); text-decoration: none; }
     .nav-links { display: flex; gap: 36px; list-style: none; }
@@ -64,7 +64,7 @@
       color: var(--gray);
       margin-bottom: 56px;
       padding-bottom: 56px;
-      border-bottom: 1px solid rgba(0,0,0,0.08);
+      border-bottom: 1px solid rgba(140,200,230,0.08);
     }
 
     h2 {
@@ -78,7 +78,7 @@
     p {
       font-size: 15px;
       font-weight: 300;
-      color: #3a3a3a;
+      color: var(--muted-2);
       line-height: 1.8;
       margin-bottom: 16px;
     }
@@ -90,7 +90,7 @@
     ul li {
       font-size: 15px;
       font-weight: 300;
-      color: #3a3a3a;
+      color: var(--muted-2);
       line-height: 1.8;
       margin-bottom: 6px;
     }
@@ -98,7 +98,7 @@
     a { color: var(--black); }
 
     footer {
-      border-top: 1px solid rgba(0,0,0,0.08);
+      border-top: 1px solid rgba(140,200,230,0.08);
       padding: 40px 48px;
       display: flex;
       align-items: center;
@@ -118,8 +118,9 @@
   </style>
   <link rel="stylesheet" href="/css/site-nav.css">
   <script src="/scripts/site-nav.js" defer></script>
+  <link rel="stylesheet" href="/css/theme.css">
 </head>
-<body>
+<body class="pg">
 
   <nav>
     <a href="/" class="nav-logo">That's Suber</a>

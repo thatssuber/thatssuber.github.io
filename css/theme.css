@@ -1,0 +1,55 @@
+/* That's Suber - shared dark "studio" theme. Loaded last on every page.
+   Pages keep their own accent colours (Perfect Glam pink/purple, projects cyan/amber). */
+:root {
+  --bg: #0b1117;  --bg2: #111a23;  --card: #131d27;  --card-2: #18242f;
+  --text: #e9eef2;  --muted: #9aa9b5;  --muted-2: #b9c5ce;
+  --line: rgba(140, 200, 230, 0.14);
+  --cyan: #7fd3f2;  --amber: #ffb547;
+  /* the names the pages already use, remapped to the dark palette */
+  --white: var(--bg);  --black: var(--text);  --gray: var(--muted);  --light: var(--bg2);
+  --mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  color-scheme: dark;
+}
+body {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(1000px 600px at 85% -10%, rgba(127, 211, 242, 0.07), transparent 60%),
+    linear-gradient(rgba(140, 200, 230, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(140, 200, 230, 0.035) 1px, transparent 1px);
+  background-size: auto, 24px 24px, 24px 24px;
+  background-attachment: fixed;
+  color: var(--text);
+}
+::selection { background: rgba(127, 211, 242, 0.3); }
+nav {
+  background: rgba(11, 17, 23, 0.82) !important;
+  border-bottom: 1px solid var(--line) !important;
+}
+nav .nav-logo { color: var(--text) !important; }
+footer { border-top: 1px solid var(--line) !important; background: rgba(11, 17, 23, 0.6); }
+footer .footer-logo { color: var(--text) !important; }
+footer a:hover { color: var(--text) !important; }
+a { color: inherit; }
+
+/* Perfect Glam pages: dark, with Perfect Glam's own pink/purple */
+body.pg { --ink: var(--text); --lavender: var(--card); }
+body.pg .lead, body.pg .sub, body.pg .privacy-band p { color: var(--muted-2) !important; }
+body.pg .badge { background: var(--text) !important; color: var(--bg) !important; }
+body.pg .ghost { color: #c79bff !important; }
+body.pg .eyebrow { color: #c79bff !important; }
+body.pg .plan li::before { color: #c79bff; }
+body.pg .plan.plus li::before { color: #fff; }
+body.pg .phone { box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(233, 238, 242, 0.08) !important; }
+body.pg .privacy-band { border: 1px solid var(--line); }
+body.pg h1 em { filter: brightness(1.15); }
+
+/* Pocket Beemo page: its own teal + yellow accent */
+body.pb { --pb-teal: #5fd1c1; --pb-yellow: #ffd65a; }
+body.pb h1 em { color: var(--pb-teal) !important; }
+body.pb .part-link { background: var(--pb-teal) !important; color: #06201d !important; }
+body.pb .eyebrow { color: var(--pb-teal); font-family: var(--mono); }
+body.pb .feature, body.pb .part { border: 1px solid var(--line); }
+body.pb .feature h3 { color: var(--pb-yellow); }
+/* Projects page: studio cyan */
+.card { border: 1px solid var(--line); }
+.eyebrow, .label, .section-label { font-family: var(--mono); }
