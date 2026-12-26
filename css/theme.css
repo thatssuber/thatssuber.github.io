@@ -5,6 +5,7 @@
   --text: #e9eef2;  --muted: #9aa9b5;  --muted-2: #b9c5ce;
   --line: rgba(140, 200, 230, 0.14);
   --cyan: #7fd3f2;  --amber: #ffb547;
+  --c-apps: #b392ff;  --c-builds: #5fe39a;  --c-videos: #ff7f6e;   /* one colour per craft */
   /* the names the pages already use, remapped to the dark palette */
   --white: var(--bg);  --black: var(--text);  --gray: var(--muted);  --light: var(--bg2);
   --mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
@@ -53,3 +54,11 @@ body.pb .feature h3 { color: var(--pb-yellow); }
 /* Projects page: studio cyan */
 .card { border: 1px solid var(--line); }
 .eyebrow, .label, .section-label { font-family: var(--mono); }
+
+/* Apps page = apps violet, Projects page = builds green */
+body.apps-page { --accent: var(--c-apps); }
+body.proj-page { --accent: var(--c-builds); }
+body.apps-page h1 em, body.proj-page h1 em { color: var(--accent) !important; }
+body.apps-page .eyebrow, body.proj-page .eyebrow { color: var(--accent); }
+body.apps-page .card:hover, body.proj-page .card:hover { border-color: var(--accent); box-shadow: 0 18px 50px -14px var(--accent); }
+body.apps-page .badge, body.proj-page .badge { border-color: var(--accent); color: var(--accent); }

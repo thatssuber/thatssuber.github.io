@@ -128,6 +128,7 @@
       transition: opacity 0.7s ease, transform 0.7s ease, box-shadow 0.25s, border-color 0.25s;
     }
     .pillar.visible { opacity: 1; transform: none; }
+    .pillar.visible:hover { transform: translateY(-4px); }
     .pillar:hover { box-shadow: 0 22px 50px rgba(140,200,230,0.08); border-color: rgba(140,200,230,0.16); }
     .pillar-num { font-family: var(--mono); font-size: 12px; letter-spacing: 1.5px; color: var(--gray); }
     .pillar-icon { display: block; width: 46px; height: 46px; margin: 26px 0 22px; }
@@ -137,6 +138,19 @@
     .corner { position: absolute; width: 12px; height: 12px; border-color: rgba(140,200,230,0.25); border-style: solid; }
     .corner.tl { top: 10px; left: 10px; border-width: 1px 0 0 1px; }
     .corner.br { bottom: 10px; right: 10px; border-width: 0 1px 1px 0; }
+    /* each craft has its own colour: apps violet, builds green, videos coral */
+    .c-apps { --c: var(--c-apps); } .c-builds { --c: var(--c-builds); } .c-videos { --c: var(--c-videos); }
+    .pillar .pillar-num, .pillar .more, .work-card .work-tag { color: var(--c); }
+    .pillar .corner { border-color: var(--c); opacity: 0.8; }
+    .pillar::after {
+      content: ""; position: absolute; left: 28px; right: 28px; top: -1px; height: 2px; border-radius: 2px;
+      background: var(--c); opacity: 0.85; box-shadow: 0 0 18px var(--c);
+    }
+    .pillar:hover { border-color: var(--c) !important; box-shadow: 0 18px 50px -12px var(--c) !important; transform: translateY(-4px); }
+    .pillar:hover .pillar-icon { animation: wiggle 0.6s ease; }
+    a.work-card:hover { box-shadow: 0 22px 60px -18px var(--c) !important; }
+    .work-card .badge { border-color: var(--c); color: var(--c); }
+    @keyframes wiggle { 0%,100% { transform: rotate(0); } 30% { transform: rotate(-8deg) scale(1.08); } 60% { transform: rotate(6deg) scale(1.05); } }
 
     .work { background: var(--light); }
     .work-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px; margin-top: 56px; }
@@ -263,16 +277,16 @@
 
         <!-- the three drawings (drawn in order by the script) -->
         <g fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)">
-          <path class="sk" data-label="l1" stroke="#7fd3f2" stroke-width="1.8"
+          <path class="sk" data-label="l1" stroke="#b392ff" stroke-width="1.8"
             d="M62 170 H108 Q120 170 120 182 V288 Q120 300 108 300 H62 Q50 300 50 288 V182 Q50 170 62 170 Z M78 180 H92 M58 192 H112 V276 H58 Z M66 204 H90 M66 214 H104 M66 224 H98 M66 246 H104 V268 H66 Z M75 289 H95"/>
-          <path class="sk" data-label="l2" stroke="#e9eef2" stroke-width="1.8"
+          <path class="sk" data-label="l2" stroke="#5fe39a" stroke-width="1.8"
             d="M200 310 H260 V370 H200 Z M215 325 H245 V355 H215 Z M212 310 V296 M224 310 V296 M236 310 V296 M248 310 V296 M212 370 V384 M224 370 V384 M236 370 V384 M248 370 V384 M200 322 H186 M200 334 H186 M200 346 H186 M200 358 H186 M260 322 H274 M260 334 H274 M260 346 H274 M260 358 H274"/>
-          <path class="sk" data-label="l3" stroke="#ffb547" stroke-width="1.8"
+          <path class="sk" data-label="l3" stroke="#ff7f6e" stroke-width="1.8"
             d="M320 204 H420 V262 H320 Z M320 204 L326 184 H414 L420 204 M340 184 L334 204 M360 184 L354 204 M380 184 L374 204 M400 184 L394 204 M362 218 L384 233 L362 248 Z"/>
         </g>
-        <text class="readout cool sk-label" id="l1" x="64" y="332">APPS</text>
-        <text class="readout sk-label" id="l2" x="208" y="444" style="fill:#e9eef2">BUILDS</text>
-        <text class="readout hot sk-label" id="l3" x="346" y="292">VIDEOS</text>
+        <text class="readout sk-label" style="fill:#b392ff" id="l1" x="64" y="332">APPS</text>
+        <text class="readout sk-label" id="l2" x="208" y="444" style="fill:#5fe39a">BUILDS</text>
+        <text class="readout sk-label" style="fill:#ff7f6e" id="l3" x="346" y="292">VIDEOS</text>
 
         <!-- the pencil (its tip is the group's origin) -->
         <g id="pen" transform="translate(250 150)">
@@ -291,7 +305,7 @@
     </div>
 
     <div class="hero-foot">
-      <span>Apps · Builds · Videos</span>
+      <span><b style="color:#b392ff;font-weight:500">Apps</b> · <b style="color:#5fe39a;font-weight:500">Builds</b> · <b style="color:#ff7f6e;font-weight:500">Videos</b></span>
       <span>Computational media · Industrial design · HCI</span>
       <span>Atlanta, GA</span>
     </div>
@@ -303,26 +317,26 @@
       <p class="label">What I make</p>
       <h2 class="section-title">Three crafts, <em>one studio.</em></h2>
       <div class="pillars">
-        <a class="pillar" id="p1" href="/apps/">
+        <a class="pillar c-apps" id="p1" href="/apps/">
           <span class="corner tl"></span><span class="corner br"></span>
           <span class="pillar-num">01 — APPS</span>
-          <svg class="pillar-icon" viewBox="0 0 46 46" fill="none" stroke="#e9eef2" stroke-width="1.5"><rect x="13" y="4" width="20" height="38" rx="5"/><path d="M20 9h6"/><circle cx="23" cy="25" r="6" stroke="#ffb547"/></svg>
+          <svg class="pillar-icon" viewBox="0 0 46 46" fill="none" stroke="#e9eef2" stroke-width="1.5"><rect x="13" y="4" width="20" height="38" rx="5"/><path d="M20 9h6"/><circle cx="23" cy="25" r="6" stroke="#b392ff"/></svg>
           <h3>Apps</h3>
           <p>Simple, thoughtful iPhone apps designed around how people actually use them.</p>
           <span class="more">See apps →</span>
         </a>
-        <a class="pillar" id="p2" href="/projects/">
+        <a class="pillar c-builds" id="p2" href="/projects/">
           <span class="corner tl"></span><span class="corner br"></span>
           <span class="pillar-num">02 — BUILDS</span>
-          <svg class="pillar-icon" viewBox="0 0 46 46" fill="none" stroke="#e9eef2" stroke-width="1.5"><rect x="6" y="10" width="34" height="26" rx="4"/><rect x="12" y="15" width="13" height="12" rx="1" stroke="#7fd3f2"/><circle cx="32" cy="18" r="2"/><circle cx="32" cy="26" r="2"/><path d="M14 36v4M23 36v4M32 36v4"/></svg>
+          <svg class="pillar-icon" viewBox="0 0 46 46" fill="none" stroke="#e9eef2" stroke-width="1.5"><rect x="6" y="10" width="34" height="26" rx="4"/><rect x="12" y="15" width="13" height="12" rx="1" stroke="#5fe39a"/><circle cx="32" cy="18" r="2"/><circle cx="32" cy="26" r="2"/><path d="M14 36v4M23 36v4M32 36v4"/></svg>
           <h3>Builds</h3>
           <p>Handhelds and gadgets made from a Raspberry Pi, a 3D printer and custom circuit boards.</p>
           <span class="more">See projects →</span>
         </a>
-        <a class="pillar" id="p3" href="https://www.youtube.com/@thats_suber" target="_blank" rel="noopener">
+        <a class="pillar c-videos" id="p3" href="https://www.youtube.com/@thats_suber" target="_blank" rel="noopener">
           <span class="corner tl"></span><span class="corner br"></span>
           <span class="pillar-num">03 — VIDEOS</span>
-          <svg class="pillar-icon" viewBox="0 0 46 46" fill="none" stroke="#e9eef2" stroke-width="1.5"><rect x="4" y="10" width="38" height="26" rx="5"/><path d="M19 17l10 6-10 6z" stroke="#ffb547"/></svg>
+          <svg class="pillar-icon" viewBox="0 0 46 46" fill="none" stroke="#e9eef2" stroke-width="1.5"><rect x="4" y="10" width="38" height="26" rx="5"/><path d="M19 17l10 6-10 6z" stroke="#ff7f6e"/></svg>
           <h3>Videos</h3>
           <p>Video essays on animation and film, and build videos that show how everything comes together.</p>
           <span class="more">Watch on YouTube →</span>
@@ -337,7 +351,7 @@
       <p class="label">Selected work</p>
       <h2 class="section-title">Made in the <em>studio</em></h2>
       <div class="work-grid">
-        <a class="work-card big" id="w1" href="/perfect-glam/">
+        <a class="work-card big c-apps" id="w1" href="/perfect-glam/">
           <div class="work-visual">
             <img class="phone-shot" src="/perfect-glam/img/camera.jpg" alt="Perfect Glam's live beauty camera trying on a glam look" loading="lazy">
           </div>
@@ -347,7 +361,7 @@
             <p>A beauty camera and photo editor. Try on makeup looks live, smooth skin, swap lip and hair colors, and save your favorite looks. Everything happens on your iPhone.</p>
           </div>
         </a>
-        <a class="work-card" id="w2" href="/pocket-beemo/">
+        <a class="work-card c-builds" id="w2" href="/pocket-beemo/">
           <div class="work-visual blueprint">
             <svg width="190" height="150" viewBox="0 0 190 150" fill="none" stroke="#7fd3f2" stroke-width="1.4" aria-hidden="true">
               <rect x="20" y="15" width="150" height="120" rx="40"/>
@@ -364,7 +378,7 @@
             <span class="badge">In development</span>
           </div>
         </a>
-        <div class="work-card" id="w3">
+        <div class="work-card c-apps" id="w3">
           <div class="work-visual video-vis">
             <svg width="200" height="120" viewBox="0 0 200 120" fill="none" aria-hidden="true">
               <rect x="10" y="20" width="180" height="80" rx="8" stroke="rgba(233,238,242,0.35)"/>
