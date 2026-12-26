@@ -92,18 +92,10 @@
     .schematic { position: relative; justify-self: center; width: min(460px, 100%); aspect-ratio: 1; opacity: 0; animation: fadeIn 1.4s ease forwards 0.6s; }
     .schematic svg { width: 100%; height: 100%; overflow: visible; }
     .spin-slow { transform-origin: 230px 230px; animation: spin 60s linear infinite; }
-    /* the pencil sketches the line, the three nodes light up along it, then it starts over */
-    .ink { stroke-dasharray: 100; stroke-dashoffset: 100; animation: ink 7s ease-in-out infinite; }
-    .ink-shadow { stroke-dasharray: 100; stroke-dashoffset: 100; animation: ink 7s ease-in-out infinite; }
-    .node { opacity: 0; transform: scale(0.6); animation: node 7s ease-in-out infinite; }
-    .n1 { animation-name: node1; } .n2 { animation-name: node2; } .n3 { animation-name: node3; }
-    .pencil { animation: float 7s ease-in-out infinite; }
-    @keyframes ink { 0% { stroke-dashoffset: 100; } 70% { stroke-dashoffset: 0; } 90% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
-    @keyframes ink-px { 0% { stroke-dashoffset: 1000; } 70% { stroke-dashoffset: 0; } 90% { opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
-    @keyframes node1 { 0%, 18% { opacity: 0; transform: scale(0.6); } 24%, 90% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1); } }
-    @keyframes node2 { 0%, 40% { opacity: 0; transform: scale(0.6); } 46%, 90% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1); } }
-    @keyframes node3 { 0%, 64% { opacity: 0; transform: scale(0.6); } 70%, 90% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1); } }
-    @keyframes float { 0%, 100% { transform: translate(0, 0); } 35% { transform: translate(-3px, 4px); } 70% { transform: translate(2px, -2px); } }
+    /* the pencil sketch: drawn by the script at the bottom of the page */
+    .sk-label { opacity: 0; transition: opacity 0.5s ease; }
+    .sk-label.on { opacity: 1; }
+    #sketch .sk { transition: opacity 0.8s ease; }
     .spin-rev  { transform-origin: 230px 230px; animation: spin 38s linear infinite reverse; }
     .spin-fast { transform-origin: 230px 230px; animation: spin 18s linear infinite; }
     .pulse { animation: pulse 3.2s ease-in-out infinite; }
@@ -193,9 +185,8 @@
     @keyframes spin { to { transform: rotate(360deg); } }
     @keyframes pulse { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
     @media (prefers-reduced-motion: reduce) {
-      .spin-slow, .spin-rev, .spin-fast, .pulse, .pencil { animation: none; }
-      .ink, .ink-shadow { animation: none; stroke-dashoffset: 0; }
-      .node { animation: none; opacity: 1; transform: none; }
+      .spin-slow, .spin-rev, .spin-fast, .pulse { animation: none; }
+      .sk-label { opacity: 1; }
     }
 
     @media (max-width: 900px) {
@@ -227,6 +218,7 @@
         <a href="/perfect-glam/">Perfect Glam<small>Beauty camera for iPhone</small></a>
         <a class="dd-sub" href="/perfect-glam/support/">Support</a>
         <a class="dd-sub" href="/perfect-glam/privacy/">Privacy</a>
+        <a class="dd-all" href="/apps/">All apps</a>
       </div></details></li>
       <li><details><summary>Projects</summary><div class="dd-menu">
         <a href="/pocket-beemo/">Pocket Beemo<small>Handheld build · in development</small></a>
@@ -250,65 +242,50 @@
     </div>
 
     <div class="schematic" aria-hidden="true">
-      <!-- A pencil drawn like an engineering blueprint. Its tip sketches one line that connects apps, builds and videos. -->
-      <svg viewBox="0 0 460 460">
+      <!-- A blueprint pencil that sketches the three things the studio makes: an app, a circuit board, a video. -->
+      <svg viewBox="0 0 460 460" id="sketch">
         <defs>
-          <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
         </defs>
 
-        <!-- section detail: the pencil's hexagon cross-section -->
-        <g fill="none" stroke-linecap="round">
-          <g class="spin-slow" style="transform-origin:92px 104px">
-            <circle cx="92" cy="104" r="54" stroke="rgba(127,211,242,0.45)" stroke-dasharray="2 8"/>
-          </g>
-          <circle cx="92" cy="104" r="42" stroke="rgba(233,238,242,0.22)"/>
-          <polygon points="92,80 113,92 113,116 92,128 71,116 71,92" stroke="#7fd3f2" stroke-width="1.4"/>
-          <circle cx="92" cy="104" r="7" fill="#ffb547" stroke="none" class="pulse"/>
-          <path d="M44 104h12M128 104h12M92 56v12M92 140v12" stroke="rgba(233,238,242,0.35)"/>
+        <!-- construction marks: faint frames where each drawing goes -->
+        <g fill="none" stroke="rgba(140,200,230,0.22)" stroke-dasharray="3 5">
+          <rect x="38" y="158" width="94" height="154"/>
+          <rect x="176" y="286" width="108" height="108"/>
+          <rect x="308" y="170" width="124" height="104"/>
         </g>
-        <text class="readout" x="44" y="176">SECTION A–A</text>
+        <g fill="none" stroke="rgba(140,200,230,0.35)">
+          <path d="M38 150v-6M132 150v-6M38 147h94"/>
+          <path d="M176 402v6M284 402v6M176 405h108"/>
+        </g>
+        <text class="readout" x="62" y="140">70 × 130</text>
+        <text class="readout" x="206" y="424">PCB · 60 mm</text>
 
-        <!-- the pencil -->
-        <g class="pencil">
-          <g transform="translate(190 250) rotate(-35)" fill="none" stroke-linejoin="round">
-            <path d="M0 0 L42 -15 L42 15 Z" stroke="#e9eef2" stroke-width="1.4"/>
+        <!-- the three drawings (drawn in order by the script) -->
+        <g fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)">
+          <path class="sk" data-label="l1" stroke="#7fd3f2" stroke-width="1.8"
+            d="M62 170 H108 Q120 170 120 182 V288 Q120 300 108 300 H62 Q50 300 50 288 V182 Q50 170 62 170 Z M78 180 H92 M58 192 H112 V276 H58 Z M66 204 H90 M66 214 H104 M66 224 H98 M66 246 H104 V268 H66 Z M75 289 H95"/>
+          <path class="sk" data-label="l2" stroke="#e9eef2" stroke-width="1.8"
+            d="M200 310 H260 V370 H200 Z M215 325 H245 V355 H215 Z M212 310 V296 M224 310 V296 M236 310 V296 M248 310 V296 M212 370 V384 M224 370 V384 M236 370 V384 M248 370 V384 M200 322 H186 M200 334 H186 M200 346 H186 M200 358 H186 M260 322 H274 M260 334 H274 M260 346 H274 M260 358 H274"/>
+          <path class="sk" data-label="l3" stroke="#ffb547" stroke-width="1.8"
+            d="M320 204 H420 V262 H320 Z M320 204 L326 184 H414 L420 204 M340 184 L334 204 M360 184 L354 204 M380 184 L374 204 M400 184 L394 204 M362 218 L384 233 L362 248 Z"/>
+        </g>
+        <text class="readout cool sk-label" id="l1" x="64" y="332">APPS</text>
+        <text class="readout sk-label" id="l2" x="208" y="444" style="fill:#e9eef2">BUILDS</text>
+        <text class="readout hot sk-label" id="l3" x="346" y="292">VIDEOS</text>
+
+        <!-- the pencil (its tip is the group's origin) -->
+        <g id="pen" transform="translate(250 150)">
+          <g transform="rotate(-35) scale(0.6)" fill="none" stroke-linejoin="round">
+            <path d="M0 0 L42 -15 L42 15 Z" fill="#0b1117" stroke="#e9eef2" stroke-width="2"/>
             <path d="M0 0 L12 -4.3 L12 4.3 Z" fill="#ffb547" stroke="#ffb547"/>
-            <rect x="42" y="-15" width="218" height="30" stroke="#7fd3f2" stroke-width="1.4"/>
-            <path d="M42 -5 H260 M42 5 H260" stroke="rgba(127,211,242,0.4)"/>
-            <rect x="260" y="-16" width="26" height="32" stroke="#e9eef2" stroke-width="1.2"/>
-            <path d="M267 -16v32 M273 -16v32 M279 -16v32" stroke="rgba(233,238,242,0.35)"/>
-            <path d="M286 -15 H306 a9 9 0 0 1 9 9 V6 a9 9 0 0 1 -9 9 H286" stroke="#ffb547" stroke-width="1.2"/>
-            <!-- dimension line -->
-            <path d="M42 -30 V-38 M315 -30 V-38 M42 -34 H315" stroke="rgba(233,238,242,0.3)"/>
-            <path d="M42 -34 l6 -3 v6 z M315 -34 l-6 -3 v6 z" fill="rgba(233,238,242,0.4)" stroke="none"/>
-            <text class="readout" x="150" y="-42">L 175 mm</text>
-            <!-- section cut marks -->
-            <path d="M150 -24 v-6 M150 24 v6" stroke="#7fd3f2"/>
+            <rect x="42" y="-15" width="218" height="30" fill="#0b1117" stroke="#7fd3f2" stroke-width="2"/>
+            <path d="M42 -5 H260 M42 5 H260" stroke="rgba(127,211,242,0.45)" stroke-width="1.5"/>
+            <rect x="260" y="-16" width="26" height="32" fill="#0b1117" stroke="#e9eef2" stroke-width="1.8"/>
+            <path d="M268 -16v32 M276 -16v32" stroke="rgba(233,238,242,0.35)" stroke-width="1.5"/>
+            <path d="M286 -15 H306 a9 9 0 0 1 9 9 V6 a9 9 0 0 1 -9 9 H286" fill="#0b1117" stroke="#ffb547" stroke-width="1.8"/>
+            <path d="M42 -30 V-40 M315 -30 V-40 M42 -35 H315" stroke="rgba(233,238,242,0.3)" stroke-width="1.5"/>
           </g>
-        </g>
-        <path d="M446 92 l-10 26 h-40" stroke="rgba(233,238,242,0.35)" fill="none"/>
-        <text class="readout hot" x="396" y="134">ERASER</text>
-        <text class="readout" x="396" y="148">ITERATE</text>
-
-        <!-- the line the pencil draws, through apps → builds → videos -->
-        <path class="ink-shadow" pathLength="100" d="M190 250 C150 285 70 262 78 322 S170 410 232 382 S330 318 382 392" fill="none" stroke="rgba(255,181,71,0.12)" stroke-width="6" stroke-linecap="round"/>
-        <path class="ink" d="M190 250 C150 285 70 262 78 322 S170 410 232 382 S330 318 382 392" fill="none" stroke="#ffb547" stroke-width="2" stroke-linecap="round" filter="url(#glow)" pathLength="100"/>
-
-        <g class="node n1" style="transform-origin:78px 322px">
-          <circle cx="78" cy="322" r="17" fill="#0b1117" stroke="#7fd3f2" stroke-width="1.4"/>
-          <rect x="72" y="312" width="12" height="20" rx="3" fill="none" stroke="#e9eef2" stroke-width="1.2"/>
-          <text class="readout cool" x="40" y="356">APPS</text>
-        </g>
-        <g class="node n2" style="transform-origin:232px 382px">
-          <circle cx="232" cy="382" r="17" fill="#0b1117" stroke="#7fd3f2" stroke-width="1.4"/>
-          <rect x="223" y="375" width="18" height="14" rx="2" fill="none" stroke="#e9eef2" stroke-width="1.2"/>
-          <path d="M227 389v3M232 389v3M237 389v3" stroke="#e9eef2" stroke-width="1.2"/>
-          <text class="readout cool" x="208" y="420">BUILDS</text>
-        </g>
-        <g class="node n3" style="transform-origin:382px 392px">
-          <circle cx="382" cy="392" r="17" fill="#0b1117" stroke="#ffb547" stroke-width="1.4"/>
-          <path d="M377 384 l11 8 -11 8 z" fill="none" stroke="#e9eef2" stroke-width="1.2" stroke-linejoin="round"/>
-          <text class="readout hot" x="358" y="430">VIDEOS</text>
         </g>
       </svg>
     </div>
@@ -326,13 +303,13 @@
       <p class="label">What I make</p>
       <h2 class="section-title">Three crafts, <em>one studio.</em></h2>
       <div class="pillars">
-        <a class="pillar" id="p1" href="/perfect-glam/">
+        <a class="pillar" id="p1" href="/apps/">
           <span class="corner tl"></span><span class="corner br"></span>
           <span class="pillar-num">01 — APPS</span>
           <svg class="pillar-icon" viewBox="0 0 46 46" fill="none" stroke="#e9eef2" stroke-width="1.5"><rect x="13" y="4" width="20" height="38" rx="5"/><path d="M20 9h6"/><circle cx="23" cy="25" r="6" stroke="#ffb547"/></svg>
           <h3>Apps</h3>
           <p>Simple, thoughtful iPhone apps designed around how people actually use them.</p>
-          <span class="more">Perfect Glam →</span>
+          <span class="more">See apps →</span>
         </a>
         <a class="pillar" id="p2" href="/projects/">
           <span class="corner tl"></span><span class="corner br"></span>
@@ -437,6 +414,59 @@
   </footer>
 
   <script>
+    // The hero pencil: draws an app, then a circuit board, then a video frame, then starts over.
+    (function () {
+      const svg = document.getElementById('sketch'); if (!svg) return;
+      const pen = svg.querySelector('#pen');
+      const paths = [...svg.querySelectorAll('.sk')];
+      const rest = { x: 250, y: 150 };
+      const lens = paths.map(p => p.getTotalLength());
+      const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      paths.forEach((p, i) => { p.style.strokeDasharray = lens[i]; p.style.strokeDashoffset = still ? 0 : lens[i]; });
+      if (still) { svg.querySelectorAll('.sk-label').forEach(l => l.classList.add('on')); return; }
+
+      const DRAW = [2600, 3000, 2400], MOVE = 650, HOLD = 1800, FADE = 900;
+      const place = (x, y) => pen.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
+      const ease = t => t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      // build a timeline of steps: move to the start of a drawing, draw it, ...
+      const steps = []; let from = rest;
+      paths.forEach((p, i) => {
+        const start = p.getPointAtLength(0);
+        steps.push({ kind: 'move', dur: MOVE, a: from, b: { x: start.x, y: start.y } });
+        steps.push({ kind: 'draw', dur: DRAW[i], i });
+        const end = p.getPointAtLength(lens[i]); from = { x: end.x, y: end.y };
+      });
+      steps.push({ kind: 'move', dur: MOVE, a: from, b: rest });
+      steps.push({ kind: 'hold', dur: HOLD });
+      steps.push({ kind: 'fade', dur: FADE });
+      const total = steps.reduce((t, s) => t + s.dur, 0);
+      let t0 = null;
+      function frame(now) {
+        if (t0 === null) t0 = now;
+        let t = (now - t0) % total;
+        if (now - t0 >= total) { t0 = now - t; }
+        let acc = 0, done = 0;
+        for (const st of steps) {
+          if (t < acc + st.dur) {
+            const k = (t - acc) / st.dur;
+            if (st.kind === 'move') { const e = ease(k); place(st.a.x + (st.b.x - st.a.x) * e, st.a.y + (st.b.y - st.a.y) * e); }
+            if (st.kind === 'draw') {
+              const p = paths[st.i], L = lens[st.i] * k, pt = p.getPointAtLength(L);
+              p.style.strokeDashoffset = lens[st.i] - L; p.style.opacity = 1; place(pt.x, pt.y);
+            }
+            if (st.kind === 'fade') { paths.forEach(p => p.style.opacity = 1 - k); svg.querySelectorAll('.sk-label').forEach(l => l.classList.remove('on')); }
+            break;
+          }
+          if (st.kind === 'draw') { paths[st.i].style.strokeDashoffset = 0; paths[st.i].style.opacity = 1; document.getElementById(paths[st.i].dataset.label).classList.add('on'); }
+          acc += st.dur;
+        }
+        // at the start of each loop, reset the drawings
+        if (t < steps[0].dur) paths.forEach((p, i) => { p.style.strokeDashoffset = lens[i]; p.style.opacity = 1; });
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    })();
+
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
     }, { threshold: 0.12 });
