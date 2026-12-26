@@ -1,12 +1,13 @@
 /* Perfect Glam support and privacy pages */
 * { box-sizing: border-box; }
-body { margin: 0; padding: 0 clamp(14px, 1.7vw, 24px); background: #fff; color: #2A0B45; font: 400 19px/1.55 Outfit, sans-serif; }
+body { margin: 0; padding: 0 clamp(20px, 4vw, 96px); background: #fff; color: #2A0B45; font: 400 19px/1.55 Outfit, sans-serif; }
 a { color: inherit; text-underline-offset: 4px; }
 a:focus-visible { outline: 4px solid #2A0B45; outline-offset: 3px; border-radius: 12px; }
+nav { position: relative; z-index: 20; }
 nav, footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 32px; padding: 18px 6px; font-weight: 600; font-size: 18px; }
 nav a, footer a { padding: 11px 0; display: inline-block; }
 nav a { text-decoration: none; }
-nav div, footer div { display: flex; flex-wrap: wrap; gap: 0 28px; }
+nav .links, footer div { display: flex; flex-wrap: wrap; gap: 0 clamp(14px, 4.4vw, 28px); }
 nav .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 30px; letter-spacing: -.03em; padding: 2px 0; }
 #subi { display: block; width: 50px; height: 51px; }
 header { background: #8B3FD9; color: #fff; border-radius: 40px; padding: clamp(28px, 3.4vw, 48px); }
@@ -18,4 +19,11 @@ main p { margin: 0 0 18px; }
 ul { margin: 0 0 18px; padding-left: 22px; }
 li { margin-bottom: 10px; }
 li::marker { color: #F02BB4; }
-footer { font-size: 17px; }
+footer { font-size: 17px; padding-bottom: 44px; }
+nav { padding: 26px 6px 20px; }
+.menu{position:relative}.menu summary{list-style:none;cursor:pointer;padding:11px 0;display:flex;align-items:center;gap:7px}.menu summary::-webkit-details-marker{display:none}
+.menu summary svg{transition:transform .25s ease}.menu[open] summary svg{transform:rotate(180deg)}
+.menu div{position:absolute;top:calc(100% + 4px);right:0;width:270px;padding:10px;background:#FFFFFF;border-radius:26px;box-shadow:0 14px 40px rgba(10,31,92,.2);display:flex;flex-direction:column;z-index:30}
+nav .menu div a{text-decoration:none;padding:10px 16px;border-radius:18px;line-height:1.25}.menu div a:hover,.menu div a:focus-visible{background:#F4ECFC}
+.menu b{display:block;font-weight:800;font-size:23px;letter-spacing:-.03em}.menu small{font-size:15px;font-weight:500}
+@media (max-width:700px){.menu{position:static}.menu div{left:0;right:0;width:auto;top:calc(100% - 12px)}}
