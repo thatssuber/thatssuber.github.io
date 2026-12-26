@@ -521,22 +521,10 @@
       <p class="app-card-tag" style="margin-bottom: 32px;">Coming Soon</p>
       <div class="coming-soon-grid">
         <div class="coming-card" id="cc1">
-          <div class="coming-card-icon">🎯</div>
-          <h3 class="coming-card-title">Focus</h3>
-          <p class="coming-card-desc">A minimal habit and goal tracker built for people who hate habit trackers.</p>
+          <div class="coming-card-icon">🎞️</div>
+          <h3 class="coming-card-title">Scrollshow</h3>
+          <p class="coming-card-desc">Build a scrolling slideshow of images on your iPhone. Tap a frame to drop in a picture, add as many as you need, and scroll through them on camera. Made for presenting in videos.</p>
           <span class="coming-badge">In development</span>
-        </div>
-        <div class="coming-card" id="cc2">
-          <div class="coming-card-icon">💸</div>
-          <h3 class="coming-card-title">Spent</h3>
-          <p class="coming-card-desc">Expense tracking that doesn't make you feel bad about your coffee habit.</p>
-          <span class="coming-badge">Coming soon</span>
-        </div>
-        <div class="coming-card" id="cc3">
-          <div class="coming-card-icon">🌤️</div>
-          <h3 class="coming-card-title">Ease</h3>
-          <p class="coming-card-desc">A daily journaling app that asks you just one question a day.</p>
-          <span class="coming-badge">Coming soon</span>
         </div>
       </div>
     </div>
@@ -573,7 +561,7 @@
       entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
     }, { threshold: 0.15 });
 
-    ['glam-card', 'cc1', 'cc2', 'cc3'].forEach(id => {
+    ['glam-card', 'cc1'].forEach(id => {
       const el = document.getElementById(id);
       if (el) observer.observe(el);
     });
