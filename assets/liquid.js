@@ -23,6 +23,9 @@
   };
   window.Liquid.part = (name, C, html) => { C.template = document.createElement('template'); C.template.innerHTML = html; parts[name] = C; };
   window.Liquid.place = (el, name, props) => render(h(parts[name], props), el);
+  const shut = (keep) => document.querySelectorAll('details.menu[open]').forEach((d) => { if (d !== keep) d.open = false; });
+  document.addEventListener('click', (e) => shut(e.target.closest('details.menu')));
+  document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; const d = document.querySelector('details.menu[open]'); if (d) { d.open = false; d.querySelector('summary').focus(); } });
   window.Liquid.start = (C) => { C.template = document.getElementById('page'); const root = document.getElementById('site'); root.textContent = ''; render(h(C), root); };
 })();
 (function () {
