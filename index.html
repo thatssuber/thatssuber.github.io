@@ -92,6 +92,18 @@
     .schematic { position: relative; justify-self: center; width: min(460px, 100%); aspect-ratio: 1; opacity: 0; animation: fadeIn 1.4s ease forwards 0.6s; }
     .schematic svg { width: 100%; height: 100%; overflow: visible; }
     .spin-slow { transform-origin: 230px 230px; animation: spin 60s linear infinite; }
+    /* the pencil sketches the line, the three nodes light up along it, then it starts over */
+    .ink { stroke-dasharray: 100; stroke-dashoffset: 100; animation: ink 7s ease-in-out infinite; }
+    .ink-shadow { stroke-dasharray: 100; stroke-dashoffset: 100; animation: ink 7s ease-in-out infinite; }
+    .node { opacity: 0; transform: scale(0.6); animation: node 7s ease-in-out infinite; }
+    .n1 { animation-name: node1; } .n2 { animation-name: node2; } .n3 { animation-name: node3; }
+    .pencil { animation: float 7s ease-in-out infinite; }
+    @keyframes ink { 0% { stroke-dashoffset: 100; } 70% { stroke-dashoffset: 0; } 90% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+    @keyframes ink-px { 0% { stroke-dashoffset: 1000; } 70% { stroke-dashoffset: 0; } 90% { opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+    @keyframes node1 { 0%, 18% { opacity: 0; transform: scale(0.6); } 24%, 90% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1); } }
+    @keyframes node2 { 0%, 40% { opacity: 0; transform: scale(0.6); } 46%, 90% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1); } }
+    @keyframes node3 { 0%, 64% { opacity: 0; transform: scale(0.6); } 70%, 90% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1); } }
+    @keyframes float { 0%, 100% { transform: translate(0, 0); } 35% { transform: translate(-3px, 4px); } 70% { transform: translate(2px, -2px); } }
     .spin-rev  { transform-origin: 230px 230px; animation: spin 38s linear infinite reverse; }
     .spin-fast { transform-origin: 230px 230px; animation: spin 18s linear infinite; }
     .pulse { animation: pulse 3.2s ease-in-out infinite; }
@@ -181,7 +193,9 @@
     @keyframes spin { to { transform: rotate(360deg); } }
     @keyframes pulse { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
     @media (prefers-reduced-motion: reduce) {
-      .spin-slow, .spin-rev, .spin-fast, .pulse { animation: none; }
+      .spin-slow, .spin-rev, .spin-fast, .pulse, .pencil { animation: none; }
+      .ink, .ink-shadow { animation: none; stroke-dashoffset: 0; }
+      .node { animation: none; opacity: 1; transform: none; }
     }
 
     @media (max-width: 900px) {
@@ -236,38 +250,66 @@
     </div>
 
     <div class="schematic" aria-hidden="true">
+      <!-- A pencil drawn like an engineering blueprint. Its tip sketches one line that connects apps, builds and videos. -->
       <svg viewBox="0 0 460 460">
+        <defs>
+          <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+
+        <!-- section detail: the pencil's hexagon cross-section -->
         <g fill="none" stroke-linecap="round">
-          <circle cx="230" cy="230" r="212" stroke="rgba(140,200,230,0.16)"/>
-          <g class="spin-slow">
-            <circle cx="230" cy="230" r="196" stroke="rgba(127,211,242,0.45)" stroke-dasharray="2 10"/>
-            <path d="M230 34 v14 M426 230 h-14 M230 426 v-14 M34 230 h14" stroke="#7fd3f2" stroke-width="1.5"/>
+          <g class="spin-slow" style="transform-origin:92px 104px">
+            <circle cx="92" cy="104" r="54" stroke="rgba(127,211,242,0.45)" stroke-dasharray="2 8"/>
           </g>
-          <g class="spin-rev">
-            <circle cx="230" cy="230" r="160" stroke="rgba(233,238,242,0.22)"/>
-            <path d="M230 70 A160 160 0 0 1 390 230" stroke="#ffb547" stroke-width="2"/>
-            <path d="M118 343 A160 160 0 0 1 82 290" stroke="#7fd3f2" stroke-width="2"/>
-            <circle cx="390" cy="230" r="4" fill="#ffb547" stroke="none"/>
-          </g>
-          <g class="spin-fast">
-            <circle cx="230" cy="230" r="118" stroke="rgba(127,211,242,0.35)" stroke-dasharray="40 14 4 14"/>
-          </g>
-          <circle cx="230" cy="230" r="84" stroke="rgba(233,238,242,0.18)"/>
-          <g class="pulse">
-            <circle cx="230" cy="230" r="48" stroke="#7fd3f2" stroke-width="1.5"/>
-            <circle cx="230" cy="230" r="10" fill="#ffb547" stroke="none"/>
-          </g>
-          <path d="M230 130 v40 M230 290 v40 M130 230 h40 M290 230 h40" stroke="rgba(233,238,242,0.35)"/>
-          <path d="M318 112 l38 -38 h58" stroke="rgba(233,238,242,0.35)"/>
-          <path d="M126 356 l-36 36 h-58" stroke="rgba(233,238,242,0.35)"/>
-          <path d="M128 110 l-34 -34 h-52" stroke="rgba(233,238,242,0.35)"/>
+          <circle cx="92" cy="104" r="42" stroke="rgba(233,238,242,0.22)"/>
+          <polygon points="92,80 113,92 113,116 92,128 71,116 71,92" stroke="#7fd3f2" stroke-width="1.4"/>
+          <circle cx="92" cy="104" r="7" fill="#ffb547" stroke="none" class="pulse"/>
+          <path d="M44 104h12M128 104h12M92 56v12M92 140v12" stroke="rgba(233,238,242,0.35)"/>
         </g>
-        <text class="readout cool" x="362" y="66">APPS</text>
-        <text class="readout" x="362" y="82">iOS · SWIFT</text>
-        <text class="readout hot" x="40" y="68">VIDEOS</text>
-        <text class="readout" x="40" y="84">STORY · FILM</text>
-        <text class="readout cool" x="34" y="384">BUILDS</text>
-        <text class="readout" x="34" y="400">PI · PRINT · PCB</text>
+        <text class="readout" x="44" y="176">SECTION A–A</text>
+
+        <!-- the pencil -->
+        <g class="pencil">
+          <g transform="translate(190 250) rotate(-35)" fill="none" stroke-linejoin="round">
+            <path d="M0 0 L42 -15 L42 15 Z" stroke="#e9eef2" stroke-width="1.4"/>
+            <path d="M0 0 L12 -4.3 L12 4.3 Z" fill="#ffb547" stroke="#ffb547"/>
+            <rect x="42" y="-15" width="218" height="30" stroke="#7fd3f2" stroke-width="1.4"/>
+            <path d="M42 -5 H260 M42 5 H260" stroke="rgba(127,211,242,0.4)"/>
+            <rect x="260" y="-16" width="26" height="32" stroke="#e9eef2" stroke-width="1.2"/>
+            <path d="M267 -16v32 M273 -16v32 M279 -16v32" stroke="rgba(233,238,242,0.35)"/>
+            <path d="M286 -15 H306 a9 9 0 0 1 9 9 V6 a9 9 0 0 1 -9 9 H286" stroke="#ffb547" stroke-width="1.2"/>
+            <!-- dimension line -->
+            <path d="M42 -30 V-38 M315 -30 V-38 M42 -34 H315" stroke="rgba(233,238,242,0.3)"/>
+            <path d="M42 -34 l6 -3 v6 z M315 -34 l-6 -3 v6 z" fill="rgba(233,238,242,0.4)" stroke="none"/>
+            <text class="readout" x="150" y="-42">L 175 mm</text>
+            <!-- section cut marks -->
+            <path d="M150 -24 v-6 M150 24 v6" stroke="#7fd3f2"/>
+          </g>
+        </g>
+        <path d="M446 92 l-10 26 h-40" stroke="rgba(233,238,242,0.35)" fill="none"/>
+        <text class="readout hot" x="396" y="134">ERASER</text>
+        <text class="readout" x="396" y="148">ITERATE</text>
+
+        <!-- the line the pencil draws, through apps → builds → videos -->
+        <path class="ink-shadow" pathLength="100" d="M190 250 C150 285 70 262 78 322 S170 410 232 382 S330 318 382 392" fill="none" stroke="rgba(255,181,71,0.12)" stroke-width="6" stroke-linecap="round"/>
+        <path class="ink" d="M190 250 C150 285 70 262 78 322 S170 410 232 382 S330 318 382 392" fill="none" stroke="#ffb547" stroke-width="2" stroke-linecap="round" filter="url(#glow)" pathLength="100"/>
+
+        <g class="node n1" style="transform-origin:78px 322px">
+          <circle cx="78" cy="322" r="17" fill="#0b1117" stroke="#7fd3f2" stroke-width="1.4"/>
+          <rect x="72" y="312" width="12" height="20" rx="3" fill="none" stroke="#e9eef2" stroke-width="1.2"/>
+          <text class="readout cool" x="40" y="356">APPS</text>
+        </g>
+        <g class="node n2" style="transform-origin:232px 382px">
+          <circle cx="232" cy="382" r="17" fill="#0b1117" stroke="#7fd3f2" stroke-width="1.4"/>
+          <rect x="223" y="375" width="18" height="14" rx="2" fill="none" stroke="#e9eef2" stroke-width="1.2"/>
+          <path d="M227 389v3M232 389v3M237 389v3" stroke="#e9eef2" stroke-width="1.2"/>
+          <text class="readout cool" x="208" y="420">BUILDS</text>
+        </g>
+        <g class="node n3" style="transform-origin:382px 392px">
+          <circle cx="382" cy="392" r="17" fill="#0b1117" stroke="#ffb547" stroke-width="1.4"/>
+          <path d="M377 384 l11 8 -11 8 z" fill="none" stroke="#e9eef2" stroke-width="1.2" stroke-linejoin="round"/>
+          <text class="readout hot" x="358" y="430">VIDEOS</text>
+        </g>
       </svg>
     </div>
 
