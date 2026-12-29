@@ -27,3 +27,4 @@ nav { padding: 26px 6px 20px; }
 nav .menu div a{text-decoration:none;padding:10px 16px;border-radius:18px;line-height:1.25}.menu div a:hover,.menu div a:focus-visible{background:#F4ECFC}
 .menu b{display:block;font-weight:800;font-size:23px;letter-spacing:-.03em}.menu small{font-size:15px;font-weight:500}
 @media (max-width:700px){.menu{position:static}.menu div{left:0;right:0;width:auto;top:calc(100% - 12px)}}
+@media (max-width:480px){nav .links{gap:0 clamp(8px,2.9vw,14px);font-size:clamp(14.5px,4.1vw,17px)}nav .menu summary{gap:4px}}
