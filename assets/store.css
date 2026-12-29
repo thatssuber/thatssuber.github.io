@@ -15,29 +15,34 @@ nav .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:30p
 nav .menu div a{text-decoration:none;padding:10px 16px;border-radius:18px;line-height:1.25}.menu div a:hover,.menu div a:focus-visible{background:#E4ECFF}
 .menu b{display:block;font-weight:800;font-size:23px;letter-spacing:-.03em}.menu small{font-size:15px;font-weight:500}
 @media (max-width:700px){.menu{position:static}.menu div{left:0;right:0;width:auto;top:calc(100% - 12px)}}
-h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.045em}
-.hero{display:grid;grid-template-columns:1.35fr 1fr;gap:8px}
-.hero svg{width:100%;height:auto}
-.sign{background:#1D4BFF;color:#FFFFFF;border-radius:60px;padding:clamp(28px,3.4vw,48px);display:flex;flex-direction:column;justify-content:space-between;gap:40px}
-h1{font-size:clamp(76px,14vw,220px);line-height:.84}
-.sign p{margin:0;font-size:21px;font-weight:500;max-width:24em}
-main>h2{padding:0 6px;margin:104px 0 32px;font-size:clamp(46px,7.4vw,106px);line-height:.9}
-.card{background:#E4ECFF;border-radius:26px;padding:clamp(28px,3.4vw,48px);display:flex;justify-content:space-between;align-items:center;gap:32px;transition:border-radius .45s cubic-bezier(.3,1.15,.5,1)}
-.card:hover{border-radius:90px 26px 90px 26px}
-.card>div{display:flex;flex-direction:column;align-items:flex-start;gap:16px;align-self:stretch}
-.card h3{font-size:clamp(40px,4vw,56px);line-height:.95}.card p{margin:0;max-width:24em;font-weight:500}.card strong{margin-top:auto;padding-top:12px}
-.card svg{flex:none;width:clamp(84px,10vw,140px)}
-.whole{background:#1D4BFF;color:#FFFFFF}.whole h3{font-size:clamp(52px,7vw,100px);line-height:.88}.whole p{font-size:21px}.whole svg{width:min(38%,440px)}
-.tag{background:#FFC928;color:#0A1F5C;border-radius:26px;padding:8px 20px;font-weight:700}
-.or{padding:0 6px;margin:40px 0 16px;font-size:40px;line-height:1}
-.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:8px}
-.note{margin:24px 0 0;padding:0 6px;max-width:960px;font-weight:700}.small{font-size:16px;font-weight:400}
-footer{padding-top:230px}
-.hello{position:relative;background:#1D4BFF;color:#FFFFFF;border-radius:40px;padding:clamp(28px,3.4vw,48px)}
-#subi-big{position:absolute;right:9%;bottom:calc(100% - 5px);width:164px}
-.hello h2{font-size:clamp(60px,11vw,160px);line-height:.86}
-.hello a{display:inline-block;margin-top:20px;padding:8px 0;font-weight:600;font-size:clamp(22px,2.6vw,38px)}
-.base,.base div{display:flex;flex-wrap:wrap;gap:0 28px}.base{justify-content:space-between;padding:24px 6px 44px;font-weight:600;font-size:17px}.base span,.base a{padding:11px 0}
-@media (max-width:760px){.hero{grid-template-columns:1fr}.sign{border-radius:40px}.whole{flex-direction:column;align-items:flex-start}.whole svg{width:100%;max-width:300px}}
-@media (prefers-reduced-motion:reduce){.card,.menu summary svg{transition:none}}
+h1,h2,h3,p{margin:0}
+.awning{width:calc(100% + 2*clamp(20px,4vw,96px));height:86px;margin:0 calc(-1*clamp(20px,4vw,96px))}
+.shopbar{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 32px;padding:20px 6px 28px}
+h1{font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.product{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(28px,4vw,72px);align-items:center;scroll-margin-top:20px}
+.stage{background:#E4ECFF;border-radius:40px;padding:clamp(16px,3vw,48px)}.stage .pic{width:100%;height:auto;max-height:560px}
+.info{display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding:0 6px}
+.info h2{font-size:clamp(48px,5.4vw,84px);line-height:.95;letter-spacing:-.045em;font-weight:800}
+.info>p{font-size:21px;max-width:26em}.price{font-weight:700}
+.info h3{font-size:18px;font-weight:700;margin-top:12px}
+.options{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%}
+.options button{font:600 16px/1.2 Outfit,sans-serif;color:#0A1F5C;background:#FFFFFF;border:3px solid #E4ECFF;border-radius:22px;padding:10px 6px 14px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;transition:border-color .2s}
+.options button:hover{border-color:#8FA8FF}.options button[aria-pressed="true"]{border-color:#1D4BFF;background:#E4ECFF}
+.options .pic{width:100%;max-width:84px;height:auto}
+.options button:focus-visible{outline:4px solid #0A1F5C;outline-offset:3px}
+.buy{width:100%;text-align:center;text-decoration:none;font-size:21px;font-weight:700;background:#1D4BFF;color:#FFFFFF;border-radius:26px;padding:18px 24px;margin-top:8px}
+.buy[aria-disabled]{background:#0A1F5C;cursor:not-allowed}
+.info .fine{font-size:16px}
+#all{font-size:clamp(34px,3.6vw,48px);font-weight:800;letter-spacing:-.04em;line-height:1;padding:0 6px;margin:88px 0 24px}
+.shelf{display:grid;grid-template-columns:repeat(4,1fr);gap:32px 16px}
+.item{display:flex;flex-direction:column;gap:6px}
+.shot{position:relative;display:block;background:#E4ECFF;border-radius:26px;padding:16px 20px 52px;margin-bottom:8px;transition:border-radius .45s cubic-bezier(.3,1.15,.5,1)}
+.shot:hover{border-radius:90px 26px 90px 26px}.shot .pic{width:100%;height:auto}
+.flag{position:absolute;left:14px;bottom:14px;background:#FFFFFF;border-radius:20px;padding:5px 14px;font-size:15px;font-weight:700}
+.item h3{font-size:23px;font-weight:700;letter-spacing:-.02em;line-height:1.15;padding:0 6px}.item p,.item .price{padding:0 6px;font-size:17px}.item .price{margin-top:auto}
+.shopfoot{margin-top:104px;border-top:3px solid #E4ECFF}.shopfoot p{padding:28px 6px 0;font-weight:600}
+.base,.base div{display:flex;flex-wrap:wrap;gap:0 28px}.base{justify-content:space-between;padding:12px 6px 44px;font-weight:600;font-size:17px}.base span,.base a{padding:11px 0}
+@media (max-width:1000px){.shelf{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.product{grid-template-columns:1fr}.stage .pic{max-height:320px}.options{grid-template-columns:1fr 1fr}.shot{padding:10px 10px 44px}.flag{left:10px;bottom:10px;padding:4px 10px;font-size:14px}.item h3{font-size:20px}}
+@media (prefers-reduced-motion:reduce){.shot,.options button,.menu summary svg{transition:none}}
 @media (max-width:480px){nav .links{gap:0 clamp(8px,2.9vw,14px);font-size:clamp(14.5px,4.1vw,17px)}nav .menu summary{gap:4px}}
