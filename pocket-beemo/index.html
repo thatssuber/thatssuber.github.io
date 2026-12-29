@@ -30,12 +30,9 @@ a:focus-visible,button:focus-visible{outline:4px solid #06302C;outline-offset:3p
 .tone,.art *{transition:fill .3s ease,stroke .3s ease}
 .melt{transition:border-radius .45s cubic-bezier(.3,1.15,.5,1)}.melt:hover{border-radius:90px 26px 90px 26px!important}
 .pack{background:#0B7A6E;color:#FFFFFF;border-radius:26px;padding:clamp(28px,3.4vw,48px)}
-.pack-tabs{display:flex;flex-wrap:wrap;gap:8px}.pack-tabs button{font:700 18px/1.2 Outfit,sans-serif;color:#FFFFFF;background:#096459;border:0;border-radius:26px;padding:14px 22px;cursor:pointer;transition:background .3s,color .3s}
-.pack-tabs button[aria-pressed="true"]{background:#D9F4EE;color:#06302C}.pack a:focus-visible,.pack button:focus-visible{outline-color:#FFC928}
-.pack-body{display:grid;padding:44px 0}.pack-pane{grid-area:1/1;visibility:hidden;opacity:0;transition:opacity .3s;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:24px 64px;align-items:end;align-content:start}
-.pack[data-show="both"] [data-pane="both"],.pack[data-show="kit"] [data-pane="kit"],.pack[data-show="guide"] [data-pane="guide"]{visibility:visible;opacity:1}
+.pack-body{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:24px 64px;align-items:end;padding:0 0 36px}
 .pack h3{margin:0;font-weight:800;font-size:clamp(48px,7vw,100px);line-height:.88;letter-spacing:-.045em}.pack p{margin:0;font-size:21px;font-weight:500}
-.pack-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px}.pack-foot strong{background:#FFC928;color:#06302C;border-radius:26px;padding:8px 20px}.pack-foot a{font-weight:700;padding:8px 0;text-underline-offset:5px}
+.pack-foot strong{display:inline-block;background:#FFC928;color:#06302C;border-radius:26px;padding:8px 20px}
 @media (prefers-reduced-motion:reduce){.press,.dye,.melt,.tone,.art *{transition:none}}
 @media (max-width:480px){nav>div{gap:0 clamp(8px,2.9vw,14px)!important;font-size:clamp(14.5px,4.1vw,17px)!important}nav .menu summary{gap:4px}}
 </style>
@@ -66,9 +63,9 @@ a:focus-visible,button:focus-visible{outline:4px solid #06302C;outline-offset:3p
 <a href="/pocket-beemo/"><b>pocket beemo</b><small>Handheld build, in development</small></a>
 <a href="/projects/">All projects</a>
 </div></details>
-<a href="/store/" style="text-decoration: none; padding: 11px 0px;">Store</a>
 <a href="/#about" style="text-decoration: none; padding: 11px 0px;">About</a>
 <a href="mailto:hello@thatssuber.com" style="text-decoration: none; padding: 11px 0px;">Contact</a>
+<a href="/store/" style="text-decoration: none; padding: 11px 0px;">Store</a>
 </div>
 </nav>
 
@@ -167,19 +164,10 @@ a:focus-visible,button:focus-visible{outline:4px solid #06302C;outline-offset:3p
 <p style="margin: 24px 0px 0px; padding: 0px 6px; max-width: 960px; font-size: 16px;">As an Amazon Associate I earn from qualifying purchases. Some links on this page are affiliate links, which means I may earn a small commission at no extra cost to you.</p>
 </section>
 
-<section id="kit" style="padding: 120px 0px 0px;">
-<h2 style="margin: 0px 0px 32px; padding: 0px 6px; font-weight: 800; font-size: clamp(46px, 7.4vw, 106px); line-height: 0.9; letter-spacing: -0.045em;">the package</h2>
-<div class="pack" data-show="both">
-<div class="pack-tabs" role="group" aria-label="What's in the package">
-<button type="button" data-tab="both" aria-pressed="true">kit + guide</button>
-<button type="button" data-tab="kit" aria-pressed="false">the kit</button>
-<button type="button" data-tab="guide" aria-pressed="false">the guide</button>
-</div>
-<div class="pack-body" aria-live="polite">
-<div class="pack-pane" data-pane="both"><h3>build your<br>own</h3><p>Everything together: the Pocket Beemo kit and the step-by-step guide to build it.</p></div>
-<div class="pack-pane" data-pane="kit"><h3>the<br>kit</h3><p>A kit version of Pocket Beemo, so you can put one together yourself. I'm still working out exactly what goes in it.</p></div>
-<div class="pack-pane" data-pane="guide"><h3>the<br>guide</h3><p>Step-by-step build instructions for making your own Pocket Beemo. I'm still putting them together.</p></div>
-</div>
+<section id="guide" style="padding: 120px 0px 0px;">
+<h2 style="margin: 0px 0px 32px; padding: 0px 6px; font-weight: 800; font-size: clamp(46px, 7.4vw, 106px); line-height: 0.9; letter-spacing: -0.045em;">the guide</h2>
+<div class="pack">
+<div class="pack-body"><h3>build your<br>own</h3><p>Step-by-step instructions for making your own Pocket Beemo with the parts above. I'm still putting them together.</p></div>
 <div class="pack-foot"><strong>In development</strong></div>
 </div>
 </section>
@@ -187,7 +175,7 @@ a:focus-visible,button:focus-visible{outline:4px solid #06302C;outline-offset:3p
 <section style="padding: 104px 0px 0px;">
 <div style="background: rgb(255, 201, 40); border-radius: 26px; padding: clamp(28px, 3.4vw, 48px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 24px 64px; align-items: end;">
 <h2 style="margin: 0px; font-weight: 800; font-size: clamp(52px, 7vw, 100px); line-height: 0.88; letter-spacing: -0.045em;">build<br>video</h2>
-<p style="margin: 0px; font-size: 21px; font-weight: 500;">A step-by-step build video is on the way on the <a href="https://www.youtube.com/@thats_suber" style="font-weight: 700; text-underline-offset: 5px;">That's Suber YouTube channel</a>. A kit and a build guide are in development.</p>
+<p style="margin: 0px; font-size: 21px; font-weight: 500;">A step-by-step build video is on the way on the <a href="https://www.youtube.com/@thats_suber" style="font-weight: 700; text-underline-offset: 5px;">That's Suber YouTube channel</a>. A written build guide is in development too.</p>
 </div>
 <p style="margin: 24px 0px 0px; padding: 0px 6px; max-width: 960px; font-size: 16px;">Pocket Beemo is a personal fan project inspired by Adventure Time. It is not affiliated with, endorsed by or sponsored by Cartoon Network. Adventure Time and its characters belong to their owners.</p>
 </section>
@@ -233,9 +221,9 @@ a:focus-visible,button:focus-visible{outline:4px solid #06302C;outline-offset:3p
 <a href="/pocket-beemo/"><b>pocket beemo</b><small>Handheld build, in development</small></a>
 <a href="/projects/">All projects</a>
 </div></details>
-<a href="/store/" style="text-decoration: none; padding: 11px 0">Store</a>
 <a href="/#about" style="text-decoration: none; padding: 11px 0">About</a>
 <a href="mailto:hello@thatssuber.com" style="text-decoration: none; padding: 11px 0">Contact</a>
+<a href="/store/" style="text-decoration: none; padding: 11px 0">Store</a>
 </div>
 </nav>
 
@@ -334,19 +322,10 @@ a:focus-visible,button:focus-visible{outline:4px solid #06302C;outline-offset:3p
 <p style="margin: 24px 0 0; padding: 0 6px; max-width: 960px; font-size: 16px">As an Amazon Associate I earn from qualifying purchases. Some links on this page are affiliate links, which means I may earn a small commission at no extra cost to you.</p>
 </section>
 
-<section id="kit" style="padding: 120px 0px 0px;">
-<h2 style="margin: 0px 0px 32px; padding: 0px 6px; font-weight: 800; font-size: clamp(46px, 7.4vw, 106px); line-height: 0.9; letter-spacing: -0.045em;">the package</h2>
-<div class="pack" data-show="both">
-<div class="pack-tabs" role="group" aria-label="What's in the package">
-<button type="button" data-tab="both" aria-pressed="true">kit + guide</button>
-<button type="button" data-tab="kit" aria-pressed="false">the kit</button>
-<button type="button" data-tab="guide" aria-pressed="false">the guide</button>
-</div>
-<div class="pack-body" aria-live="polite">
-<div class="pack-pane" data-pane="both"><h3>build your<br>own</h3><p>Everything together: the Pocket Beemo kit and the step-by-step guide to build it.</p></div>
-<div class="pack-pane" data-pane="kit"><h3>the<br>kit</h3><p>A kit version of Pocket Beemo, so you can put one together yourself. I'm still working out exactly what goes in it.</p></div>
-<div class="pack-pane" data-pane="guide"><h3>the<br>guide</h3><p>Step-by-step build instructions for making your own Pocket Beemo. I'm still putting them together.</p></div>
-</div>
+<section id="guide" style="padding: 120px 0px 0px;">
+<h2 style="margin: 0px 0px 32px; padding: 0px 6px; font-weight: 800; font-size: clamp(46px, 7.4vw, 106px); line-height: 0.9; letter-spacing: -0.045em;">the guide</h2>
+<div class="pack">
+<div class="pack-body"><h3>build your<br>own</h3><p>Step-by-step instructions for making your own Pocket Beemo with the parts above. I'm still putting them together.</p></div>
 <div class="pack-foot"><strong>In development</strong></div>
 </div>
 </section>
@@ -354,7 +333,7 @@ a:focus-visible,button:focus-visible{outline:4px solid #06302C;outline-offset:3p
 <section style="padding: 104px 0 0">
 <div style="background: #FFC928; border-radius: 26px; padding: clamp(28px, 3.4vw, 48px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 24px 64px; align-items: end">
 <h2 style="margin: 0; font-weight: 800; font-size: clamp(52px, 7vw, 100px); line-height: 0.88; letter-spacing: -0.045em">build<br>video</h2>
-<p style="margin: 0; font-size: 21px; font-weight: 500">A step-by-step build video is on the way on the <a href="https://www.youtube.com/@thats_suber" style="font-weight: 700; text-underline-offset: 5px">That's Suber YouTube channel</a>. A kit and a build guide are in development.</p>
+<p style="margin: 0; font-size: 21px; font-weight: 500">A step-by-step build video is on the way on the <a href="https://www.youtube.com/@thats_suber" style="font-weight: 700; text-underline-offset: 5px">That's Suber YouTube channel</a>. A written build guide is in development too.</p>
 </div>
 <p style="margin: 24px 0 0; padding: 0 6px; max-width: 960px; font-size: 16px">Pocket Beemo is a personal fan project inspired by Adventure Time. It is not affiliated with, endorsed by or sponsored by Cartoon Network. Adventure Time and its characters belong to their owners.</p>
 </section>
@@ -566,14 +545,6 @@ class Component extends Liquid {
 }
 Liquid.start(Component);
 }
-</script>
-<script>
-document.addEventListener('click', (e) => {
-  const tab = e.target.closest('.pack-tabs button');
-  if (!tab) return;
-  tab.closest('.pack').dataset.show = tab.dataset.tab;
-  tab.parentElement.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b === tab));
-});
 </script>
 </body>
 </html>
